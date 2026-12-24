@@ -1,0 +1,99 @@
+# 24Client Mod Modifications (1.8.9 Ornithe)
+
+Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the upstream versions and commits they are based on, active feature branches, and custom features added to each mod.
+
+> Mod version numbers are intentionally kept identical to upstream so it stays clear which upstream release each fork is based on and rebases stay conflict-free.
+
+## Overview
+
+| Mod | Upstream | Base Version | Base Commit | Branch | Last Updated | Built JAR | Features |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [**PolyCrosshair**](https://github.com/24Client/PolyCrosshair) | [Polyfrost/PolyCrosshair](https://github.com/Polyfrost/PolyCrosshair) | `2.1.0` | `4f417cb` | [`feat/outline-corners`](https://github.com/24Client/PolyCrosshair/tree/feat/outline-corners) | 2026-12-23 | `polycrosshair-2.1.0+1.8.9.jar` | Outline Corners (8-neighbour diagonal outline) |
+| [**PolySprint**](https://github.com/24Client/PolySprint) | [Polyfrost/PolySprint](https://github.com/Polyfrost/PolySprint) | `1.3.8` | `579cbe8` | [`feat/toggle-indicator-huds`](https://github.com/24Client/PolySprint/tree/feat/toggle-indicator-huds) | 2026-12-23 | `polysprint-1.3.8+1.8.9.jar` | Independent Toggle Sprint & Toggle Sneak HUDs |
+| [**VanillaHUD**](https://github.com/24Client/VanillaHUD) | [Polyfrost/VanillaHUD](https://github.com/Polyfrost/VanillaHUD) | `3.5.26` | `c955f0e` | [`feat/container-scale`](https://github.com/24Client/VanillaHUD/tree/feat/container-scale) | 2026-12-23 | `vanillahud-3.5.26+1.8.9.jar` | Independent Container GUI Scale |
+| [**PolyPlus**](https://github.com/24Client/PolyPlus) | [Polyfrost/PolyPlus](https://github.com/Polyfrost/PolyPlus) | `2.7.12` | `2bea65c8` | [`custom/pause-menu-animations`](https://github.com/24Client/PolyPlus/tree/custom/pause-menu-animations) | 2026-12-24 | `polyplus-2.7.12+1.8.9.jar` | Pause menu & OneClient screen animation controls |
+| [**KeepOpen**](https://github.com/24Client/KeepOpen) | Standalone (from PolyTime template) | `1.0.0` | — | [`custom/initial`](https://github.com/24Client/KeepOpen/tree/custom/initial) | 2026-12-24 | `keepopen-1.0.0+1.8.9.jar` | Persist chat drafts & safe client menus on world change *(pending in-game test)* |
+| [**RenderTweaks**](https://github.com/24Client/RenderTweaks) | [MicrocontrollersDev/RenderTweaks](https://codeberg.org/MicrocontrollersDev/RenderTweaks) (`1.8.9` branch) | `2.2.1` | `cb00d69` | [`custom/render-barriers`](https://github.com/24Client/RenderTweaks/tree/custom/render-barriers) | 2026-12-24 | `rendertweaks-2.2.1+1.8.9-fabric.jar` | Block-textured Render Barriers (built-in red border + pack override), optional face fill, Creative particle suppression |
+| [**Chatting**](https://github.com/24Client/Chatting) | [Polyfrost/Chatting](https://github.com/Polyfrost/Chatting) | `3.2.9` | `76e71fa` | [`custom/chat-scale-and-polish`](https://github.com/24Client/Chatting/tree/custom/chat-scale-and-polish) | 2026-12-24 | `chatting-3.2.9+1.8.9.jar` | Independent Chat GUI Scale, custom input background color, copy notification toggle, Shift-copy without sender |
+| [**HyBedWars**](https://github.com/24Client/HyBedWars) | [TomekoYT/HyBedWars](https://github.com/TomekoYT/HyBedWars) | `1.2.3` | `d51f0ca` | [`custom/interaction-priority`](https://github.com/24Client/HyBedWars/tree/custom/interaction-priority) | 2026-12-24 | `HyBedWars-1.2.3-1.8.9_ornithe.jar` | 3-tier BedWars right-click priority (chests/ender chests/shop NPCs → item use → decorative containers) |
+
+---
+
+## Mod Details
+
+### PolyCrosshair
+- **Repository:** https://github.com/24Client/PolyCrosshair
+- **Upstream:** https://github.com/Polyfrost/PolyCrosshair
+- **Base Version / Commit:** `2.1.0` (`4f417cb`)
+- **Branch / Head:** [`feat/outline-corners`](https://github.com/24Client/PolyCrosshair/tree/feat/outline-corners) (`7b36ed6`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/PolyCrosshair/blob/feat/outline-corners/PROMPT.md)
+- **Custom Features:**
+  - **Outline Corners (`outlineCorners`):** Adds an `Outline Corners` boolean switch inside each crosshair profile's OneConfig `Outline` group (default off). When enabled, outline generation switches from 4-neighbour / Euclidean dilation to 8-neighbour / Chebyshev dilation so diagonal corner pixels are filled (Lunar Client style), updating both in-game rendering and the OneConfig live preview with proper texture cache invalidation and share-code/copy-paste support.
+
+### PolySprint
+- **Repository:** https://github.com/24Client/PolySprint
+- **Upstream:** https://github.com/Polyfrost/PolySprint
+- **Base Version / Commit:** `1.3.8` (`579cbe8`)
+- **Branch / Head:** [`feat/toggle-indicator-huds`](https://github.com/24Client/PolySprint/tree/feat/toggle-indicator-huds) (`9801dab`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/PolySprint/blob/feat/toggle-indicator-huds/PROMPT.md)
+- **Custom Features:**
+  - **Toggle Sprint HUD & Toggle Sneak HUD:** Keeps the existing `PolySprint State` HUD intact and registers two independent minimal OneConfig `TextHud` widgets (`Toggle Sprint HUD` and `Toggle Sneak HUD`), each with a single editable text field (defaulting to `"Toggle Sprint"` and `"Toggle Sneak"`) and full native OneConfig styling. In-game, each widget only renders when its respective toggle state is ON (ignoring physically held Ctrl/Shift, flying, etc.) and completely disappears with no background box when OFF; in the OneConfig HUD Editor, both render their preview text even while toggled off.
+
+### VanillaHUD
+- **Repository:** https://github.com/24Client/VanillaHUD
+- **Upstream:** https://github.com/Polyfrost/VanillaHUD
+- **Base Version / Commit:** `3.5.26` (`c955f0e`)
+- **Branch / Head:** [`feat/container-scale`](https://github.com/24Client/VanillaHUD/tree/feat/container-scale) (`e1918b6`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/VanillaHUD/blob/feat/container-scale/PROMPT.md)
+- **Custom Features:**
+  - **Container GUI Scale (`Containers` category):** Adds OneConfig settings under VanillaHUD (`Enable Container Scale`, `Container Scale` dropdown supporting `Vanilla`, `1x`–`6x`, and `Auto`, plus independent `Player Inventory` and `Other Containers` toggles). Hooks `Window`, `Minecraft` (`openScreen`, `resize`, `tick`/`handleInputs`), and `GameRenderer.render` via Mixins to apply the overridden scale only during container screen init, resize, input, and rendering—preserving pixel-perfect hitboxes, dragging, tooltips, and keeping the underlying HUD, menus, and `GameOptions.guiScale` completely untouched.
+
+### PolyPlus
+- **Repository:** https://github.com/24Client/PolyPlus
+- **Upstream:** https://github.com/Polyfrost/PolyPlus
+- **Base Version / Commit:** `2.7.12` (`2bea65c8`)
+- **Branch / Head:** [`custom/pause-menu-animations`](https://github.com/24Client/PolyPlus/tree/custom/pause-menu-animations) (`9b8dae62`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/PolyPlus/blob/custom/pause-menu-animations/PROMPT.md)
+- **Custom Features:**
+  - **Pause Menu Animations (`OneClient -> Pause screen -> Animations`):** Adds `Pause Menu Animations` toggle (default on), `Fade In Duration` (`0`–`1000` ms, default `160` ms), and `Fade Out Duration` (`0`–`1000` ms, default `160` ms) sliders, wired to all 4 pause screen styles (Full, Spotlight, Classic, Compact), background blur fade, Pause Settings overlay transition, Spotlight camera pan, and the in-pause Customize panel. Disabling or setting `0` ms opens/closes instantaneously without getting stuck.
+  - **OneClient Screen Animations (`OneClient -> Screens -> Animations`):** Adds `Screen Animations` toggle (default on) and `Fade In Duration` (`0`–`1000` ms, default `220` ms) slider controlling OneClient Settings/World/Realms open reveal and blur fade.
+
+### KeepOpen
+- **Repository:** https://github.com/24Client/KeepOpen
+- **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
+- **Version / Head:** `1.0.0` (`4844582`)
+- **Branch:** [`custom/initial`](https://github.com/24Client/KeepOpen/tree/custom/initial)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/KeepOpen/blob/custom/initial/PROMPT.md)
+- **Status:** Built, pending in-game verification
+- **Custom Features:**
+  - **Keep Chat Open on World Change & Keep Client Menus Open on World Change:** Hooks `Minecraft.setWorld`, `Minecraft.openScreen`, `Minecraft.tick`, and `ChatScreen.init` to preserve open chat drafts (text, cursor, and selection range) and allowlisted safe client-side menus (OneConfig/Polyfrost UI, vanilla pause/options/video/controls/sounds/language/resource packs, Argentum, Packed Packs) across world changes and `DownloadingTerrainScreen`, while strictly blocking container/inventory/death/disconnect/title/server GUIs and clearing state on disconnect.
+
+### RenderTweaks
+- **Repository:** https://github.com/24Client/RenderTweaks
+- **Upstream:** https://codeberg.org/MicrocontrollersDev/RenderTweaks (`1.8.9` branch)
+- **Base Version / Commit:** `2.2.1` (`cb00d69`)
+- **Branch / Head:** [`custom/render-barriers`](https://github.com/24Client/RenderTweaks/tree/custom/render-barriers) (`8757881`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/RenderTweaks/blob/custom/render-barriers/PROMPT.md)
+- **Custom Features:**
+  - **Render Barriers (`Render Barriers` category):** Renders barrier blocks natively through the chunk mesher (`BlockLayer.CUTOUT`, compatible with both Vanilla and Argentum) using a custom `assets/minecraft/textures/blocks/barrier.png` resource-pack texture when present or a built-in 16×16 `#FF0000` 1px border fallback (`assets/rendertweaks/textures/blocks/barrier.png`), leaving `assets/minecraft/textures/items/barrier.png` untouched. Includes OneConfig settings for `Render Barriers` (master toggle), `Cull Internal Faces` (default on, applies to both meshed blocks and face fills), `Fill Faces` + RGBA `Fill Color` + `Fill Render Distance` (16–128 blocks, backed by the per-chunk `BarrierCache` bitset and inset depth-tested batched quads so the crisp block border always renders cleanly on top of the tinted fill), and suppresses vanilla Creative `ParticleType.BARRIER` spawning while enabled (`ClientWorldMixin`). Includes JUnit 5 tests (`BarrierCacheAndGeometryTest`).
+
+### Chatting
+- **Repository:** https://github.com/24Client/Chatting
+- **Upstream:** https://github.com/Polyfrost/Chatting
+- **Base Version / Commit:** `3.2.9` (`76e71fa`)
+- **Branch / Head:** [`custom/chat-scale-and-polish`](https://github.com/24Client/Chatting/tree/custom/chat-scale-and-polish) (`1c589e0`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/Chatting/blob/custom/chat-scale-and-polish/PROMPT.md)
+- **Custom Features:**
+  - **Independent Chat GUI Scale (`Chat Window -> Chat GUI Scale`):** Overrides `Window` scale exclusively during `GameGui` chat history rendering, `ChatScreen` init/resize/render/input handling, and `ChatComponent.getMessageAt` hit-testing without mutating global `guiScale`, composing cleanly with vanilla's `chatScale` slider and clamping viewport width/height.
+  - **Custom Input Background (`General -> Custom Input Background` & `Input Background Color`):** Full RGBA color picker for the chat input bar (default `#80000000`); alpha `0` skips drawing the rectangle completely while keeping text, cursor, and selection visible.
+  - **Show Copy Notification (`Buttons -> Show Copy Notification`):** Toggles OneConfig's `"Copied to clipboard"` toast popup when copying chat messages.
+  - **Shift-Copy Without Sender (`Shift + Right-Click` on chat messages or the Copy button):** Strips recognized vanilla (`<user>`), Hypixel ranked/channel/PM (`[MVP+] user:`, `Guild > ...:`, `Party > ...:`, `From ...:`), and known online player prefixes while preserving body formatting codes with Alt and leaving server/system messages untouched. Includes JUnit 5 tests (`ChatGuiScaleTest`, `ChatCopyTextTest`, and `MixinTest`).
+
+### HyBedWars
+- **Repository:** https://github.com/24Client/HyBedWars
+- **Upstream:** https://github.com/TomekoYT/HyBedWars
+- **Base Version / Commit:** `1.2.3` (`d51f0ca`)
+- **Branch / Head:** [`custom/interaction-priority`](https://github.com/24Client/HyBedWars/tree/custom/interaction-priority) (`3ee57dd`)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/HyBedWars/blob/custom/interaction-priority/PROMPT.md)
+- **Custom Features:**
+  - **Right-Click Priority (`Interactions -> Right-Click Priority`):** Adds item-agnostic 3-tier client-side right-click gating inside `Minecraft.rightClickMouse()` (active in Hypixel BedWars games by default, or in Debug Mode, with an `Only in BedWars` toggle). Prioritizes Chests, Trapped Chests, Ender Chests, and BedWars Shop NPCs (Villagers + any cosmetic shopkeeper skin via floating hologram ArmorStand detection, excluding real players) over held item right-click use, and prioritizes held item use over decorative containers (crafting tables, furnaces, anvils, hoppers, dispensers/droppers, enchanting tables, brewing stands, beacons, note blocks, jukeboxes) while preserving Shift+block placement. Includes JUnit 5 tests (`InteractionPriorityTest`).
