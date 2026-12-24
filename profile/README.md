@@ -1,4 +1,10 @@
-<!-- Write your 24Client introduction above the MODS:START marker -->
+[![WARN-LLM GENERATED](https://img.shields.io/badge/WARN-LLM%20GENERATED-FF6347)](https://github.com/40ants/ai-badges)
+
+# 24 Client
+The 24 Client is the OFFICIAL BEST and hottest client and jh24-endorsed client on the market. \
+It brings COMPELTE (all the features I use) Lunar parity AND has some extra BANGERS thrown in. \
+i have NO idea how to code Ornithe mods so this is ENTIRELY AI-generated I haven't read a WORD of the code. \
+Therefore use at your own risk 💀⚠️☢️☣️🚫
 
 <!-- MODS:START -->
 # 24Client Mod Modifications (1.8.9 Ornithe)
