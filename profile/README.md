@@ -25,6 +25,7 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 | [**RenderTweaks**](https://github.com/24Client/RenderTweaks) | [MicrocontrollersDev/RenderTweaks](https://codeberg.org/MicrocontrollersDev/RenderTweaks) (`1.8.9` branch) | `2.2.1` | `cb00d69` | [`custom/render-barriers`](https://github.com/24Client/RenderTweaks/tree/custom/render-barriers) | 2026-12-24 | `rendertweaks-2.2.1+1.8.9-fabric.jar` | Block-textured Render Barriers (built-in red border + pack override), optional face fill, Creative particle suppression |
 | [**Chatting**](https://github.com/24Client/Chatting) | [Polyfrost/Chatting](https://github.com/Polyfrost/Chatting) | `3.2.9` | `76e71fa` | [`custom/chat-scale-and-polish`](https://github.com/24Client/Chatting/tree/custom/chat-scale-and-polish) | 2026-12-24 | `chatting-3.2.9+1.8.9.jar` | Independent Chat GUI Scale, custom input background color, copy notification toggle, Shift-copy without sender |
 | [**HyBedWars**](https://github.com/24Client/HyBedWars) | [TomekoYT/HyBedWars](https://github.com/TomekoYT/HyBedWars) | `1.2.3` | `d51f0ca` | [`custom/interaction-priority`](https://github.com/24Client/HyBedWars/tree/custom/interaction-priority) | 2026-12-24 | `HyBedWars-1.2.3-1.8.9_ornithe.jar` | 3-tier BedWars right-click priority (chests/ender chests/shop NPCs → item use → decorative containers) |
+| [**SneakFixes**](https://github.com/24Client/SneakFixes) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/SneakFixes/tree/main) | 2026-12-24 | `sneakfixes-1.0.0+1.8.9.jar` | Backports MC-2334 & MC-2404 sneaking fixes with Singleplayer Only, Hypixel auto-disable, and server exclude list |
 
 ---
 
@@ -106,4 +107,15 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 - **Prompt Spec:** [PROMPT.md](https://github.com/24Client/HyBedWars/blob/custom/interaction-priority/PROMPT.md)
 - **Custom Features:**
   - **Right-Click Priority (`Interactions -> Right-Click Priority`):** Adds item-agnostic 3-tier client-side right-click gating inside `Minecraft.rightClickMouse()` (active in Hypixel BedWars games by default, or in Debug Mode, with an `Only in BedWars` toggle). Prioritizes Chests, Trapped Chests, Ender Chests, and BedWars Shop NPCs (Villagers + any cosmetic shopkeeper skin via floating hologram ArmorStand detection, excluding real players) over held item right-click use, and prioritizes held item use over decorative containers (crafting tables, furnaces, anvils, hoppers, dispensers/droppers, enchanting tables, brewing stands, beacons, note blocks, jukeboxes) while preserving Shift+block placement. Includes JUnit 5 tests (`InteractionPriorityTest`).
+
+### SneakFixes
+- **Repository:** https://github.com/24Client/SneakFixes
+- **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
+- **Version / Head:** `1.0.0` (`8f033c4`)
+- **Branch:** [`main`](https://github.com/24Client/SneakFixes/tree/main)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/SneakFixes/blob/main/PROMPT.md)
+- **Custom Features:**
+  - **Short-Block Sneaking Fix (MC-2334):** Replaces the hardcoded `-1.0D` downward sneak probe offset in `Entity.move` across all three horizontal loops with `-this.stepHeight` (`-0.6F` for players) so sneaking on chests, enchanting tables, and soul sand no longer drops off whilst stepping down `0.5`-block slabs and stairs still works normally.
+  - **Stair/Slab Step-Down Fix (MC-2404):** Backports Mojang's 20w27a `isAboveGround()` logic into `Entity.move` (`this instanceof PlayerEntity`, `!abilities.flying`, `isSneaking()`, `dy <= 0.0`, and `onGround || (fallDistance < stepHeight && !world.getCollisions(...).isEmpty())`), keeping ledge protection active during the brief airborne ticks when stepping down onto lower slabs and stairs.
+  - **Anti-Cheat Safety Controls:** Includes OneConfig toggles for `Enable Sneak Fixes`, `Singleplayer Only (Anti-Cheat Safety)`, `Disable on Hypixel` (default on, backed by OneConfig's `HypixelUtils.isHypixel()` + `.hypixel.net` join fallback), and an interactive `Excluded Servers` `@TextList` (case-insensitive, subdomain-aware, optional `:port` matching). Includes Mixin audit (`MixinTest`) and unit tests (`SneakFixesLogicTest`).
 <!-- MODS:END -->
