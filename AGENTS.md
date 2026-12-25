@@ -9,7 +9,9 @@ Shared engineering, branching, and maintenance rules for all repositories in the
 - **Language & naming:** Use American English for code identifiers and match the host repository's conventions (or localization files) for user-facing strings.
 - **Concise, user-focused UI copy:** Config titles, descriptions, and tooltips are part of a public mod for general players. Keep them short, plain, and focused strictly on what the setting does (matching the tone and brevity of existing options in the host mod). Never include internal implementation details (APIs, Mixins, fallbacks, culling internals), references to other clients or user prompts (e.g. "Lunar max"), or info already shown by the UI control itself (such as slider min/max bounds).
 - **Build & test verification:** Run the `1.8.9` Gradle build (`:1.8.9:build`) and fix all compiler, Mixin, Detekt/Checkstyle/lint, and test errors until the build succeeds cleanly. Add unit tests where practical for non-trivial logic.
-- **Do not bump upstream versions:** Keep `mod.version` (`stonecutter.properties.toml` / `gradle.properties`) identical to the upstream release on forks so upstream drift stays obvious and rebases remain conflict-free.
+- **Versioning (forks vs. custom standalone mods):**
+  - **Forks (mods with an `upstream` remote):** Keep `mod.version` (`stonecutter.properties.toml` / `gradle.properties`) identical to the upstream release so upstream drift stays obvious and rebases remain conflict-free.
+  - **Custom standalone mods (no `upstream` remote):** Increment `mod.version` semantically (`MAJOR.MINOR.PATCH` — minor bump for new features, patch bump for fixes/tuning) on each update, and keep the version and built JAR filename in `MODS.md` up to date.
 
 ## Git, Branches & Repository Hygiene
 - **Official forks & attribution:** Every modified open-source mod must be forked officially from upstream into the `24Client` organization (`upstream` = official upstream repository, `origin` = `24Client` fork). Do not strip upstream attribution, licenses, or unmodified documentation.
