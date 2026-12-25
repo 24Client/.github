@@ -26,6 +26,8 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 | [**Chatting**](https://github.com/24Client/Chatting) | [Polyfrost/Chatting](https://github.com/Polyfrost/Chatting) | `3.2.9` | `76e71fa` | [`custom/chat-scale-and-polish`](https://github.com/24Client/Chatting/tree/custom/chat-scale-and-polish) | 2026-12-24 | `chatting-3.2.9+1.8.9.jar` | Independent Chat GUI Scale, custom input background, copy notification toggle, Shift-copy without sender, 12px tab-matched buttons & scale, tab hotkeys |
 | [**HyBedWars**](https://github.com/24Client/HyBedWars) | [TomekoYT/HyBedWars](https://github.com/TomekoYT/HyBedWars) | `1.2.3` | `d51f0ca` | [`custom/interaction-priority`](https://github.com/24Client/HyBedWars/tree/custom/interaction-priority) | 2026-12-24 | `HyBedWars-1.2.3-1.8.9_ornithe.jar` | 3-tier BedWars right-click priority (chests/ender chests/shop NPCs → item use → decorative containers) |
 | [**SneakFixes**](https://github.com/24Client/SneakFixes) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/SneakFixes/tree/main) | 2026-12-24 | `sneakfixes-1.0.0+1.8.9.jar` | Backports MC-2334 & MC-2404 sneaking fixes with Singleplayer Only, Hypixel auto-disable, and server exclude list |
+| [**SoundRange**](https://github.com/24Client/SoundRange) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/SoundRange/tree/main) | 2026-12-25 | `soundrange-1.0.0+1.8.9.jar` | Tiered spatial sound range, frequency-calibrated OpenAL EFX distance muffling, block/floor occlusion, remote player footsteps/blocks/combat synthesis, distant explosions, and SoundFix HRTF binaural sync |
+| [**SoundRangeTester**](https://github.com/24Client/SoundRangeTester) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/SoundRangeTester/tree/main) | 2026-12-25 | `soundrangetester-1.0.0+1.8.9.jar` | Singleplayer BedWars/PvP audio testing arena with virtual multiplayer-packet NPCs, 10 scenarios, chest GUI, hotbar kit, occlusion walls/floors, and `/soundrangetest` / `/next` / `/setdistance` |
 | [**ModernCommands**](https://github.com/24Client/ModernCommands) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/ModernCommands/tree/main) | 2026-12-25 | `moderncommands-1.0.0+1.8.9.jar` | Modern 1.13+ command suggestions box, Brigadier syntax highlighting, usage & error hints, command block support, Hypixel proxy command schemas, and mid-command player completion |
 
 ---
@@ -123,6 +125,28 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
   - **Short-Block Sneaking Fix (MC-2334):** Replaces the hardcoded `-1.0D` downward sneak probe offset in `Entity.move` across all three horizontal loops with `-this.stepHeight` (`-0.6F` for players) so sneaking on chests, enchanting tables, and soul sand no longer drops off whilst stepping down `0.5`-block slabs and stairs still works normally.
   - **Stair/Slab Step-Down Fix (MC-2404):** Backports Mojang's 20w27a `isAboveGround()` logic into `Entity.move` (`this instanceof PlayerEntity`, `!abilities.flying`, `isSneaking()`, `dy <= 0.0`, and `onGround || (fallDistance < stepHeight && !world.getCollisions(...).isEmpty())`), keeping ledge protection active during the brief airborne ticks when stepping down onto lower slabs and stairs.
   - **Anti-Cheat Safety Controls:** Includes OneConfig toggles for `Enable Sneak Fixes`, `Singleplayer Only (Anti-Cheat Safety)`, `Disable on Hypixel` (default on, backed by OneConfig's `HypixelUtils.isHypixel()` + `.hypixel.net` join fallback), and an interactive `Excluded Servers` `@TextList` (case-insensitive, subdomain-aware, optional `:port` matching). Includes Mixin audit (`MixinTest`) and unit tests (`SneakFixesLogicTest`).
+
+### SoundRange
+- **Repository:** https://github.com/24Client/SoundRange
+- **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
+- **Version / Head:** `1.0.0` (`702a820`)
+- **Branch:** [`main`](https://github.com/24Client/SoundRange/tree/main)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/SoundRange/blob/main/PROMPT.md)
+- **Custom Features:**
+  - **Tiered Spatial Sound Range & Monotonic Distance Decay (`SoundRangeEngine`):** Extends audible range across 4 active tiers (`Loud & Map-Wide` 200b default for explosions/pearls/thunder, `Combat & Projectiles` 64b default for fireballs/TNT fuses/bows/glass/splashes, `Footsteps` 38b default, `Local Actions` 38b default for blocks/hits/potions/chests) using a strictly monotonic shifted inverse-distance curve while keeping UI, music, jingles, pickup pops, XP orbs, villagers, and self-sounds untouched vanilla, plus a configurable `Distant Pearl Floor` (`15%` default).
+  - **Frequency-Calibrated OpenAL EFX Muffling & Block/Floor Occlusion (`SoundRangeOpenAL`, `SoundOcclusion`, SoundFix Mixins):** Maps log-Hz cutoff frequencies into OpenAL Soft's `AL_FILTER_LOWPASS` (`AL_LOWPASS_GAINHF` down to `0.003f`) and traces a lightweight straight-line solid-block raycast so distant sounds and sounds behind walls/floors are progressively muffled and damped while preserving full 3D HRTF spatialization.
+  - **Binaural Audio (HRTF) Sync (`SoundFixCompat`):** Exposes a `Binaural Audio (HRTF)` OneConfig switch synced directly with SoundFix's OpenAL Soft HRTF engine.
+  - **Remote Player Footsteps, Blocks, Combat & Distant Explosions (`RemoteFootstepTracker`, `RemoteActionTracker`, `DistantExplosionTracker`):** Synthesizes material-accurate footsteps, sprint-jump landings, block placements/breaks, PvP hits, projectile launches, and beyond-64b explosions using client-visible entity/block/particle packets with strict server-sound deduplication and anti-noise guards. Includes Mixin audit (`MixinTest`) and unit tests (`SoundRangeEngineTest`).
+
+### SoundRangeTester
+- **Repository:** https://github.com/24Client/SoundRangeTester
+- **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
+- **Version / Head:** `1.0.0` (`883dea2`)
+- **Branch:** [`main`](https://github.com/24Client/SoundRangeTester/tree/main)
+- **Prompt Spec:** [PROMPT.md](https://github.com/24Client/SoundRangeTester/blob/main/PROMPT.md)
+- **Custom Features:**
+  - **Singleplayer Sky Testing Arena (`ArenaBuilder`, `FakeNpc`, `SoundRangeTesterSession`):** Strictly singleplayer-only (`server.isSingleplayer()`) sky platform at `Y = 180` with a `195`-block distance-marked wool bridge, toggleable solid Base Wall, solid Above (`+6`) and Below (`-6`) walkways, and infinite-health tab-listed virtual `RemoteClientPlayerEntity` actors honoring exact vanilla 16-block sound and 64-block explosion packet radii.
+  - **10 BedWars/PvP Scenarios, Chest GUI, Hotbar Kit & Commands (`TesterItems`, `TesterCommands`):** Includes Walking/Sprinting/Jumping, Placing & Breaking Wool/Wood/Endstone, NPC vs NPC PvP, TNT Priming & Explosion, Fireball Launch & Impact, Map-Wide Ender Pearl, Bow Duel, BedWars Consumables/Utility, Live Wool Bridge Rush, and Bed Defense Break & Dragon Growl — controlled via an 8-slot hotbar right-click kit, 54-slot Chest GUI, live ActionBar HUD, and `/soundrangetest` (aliases `/srt`, `/soundtest`, `/soundrangetester`), `/next`, and `/setdistance <blocks>`. Includes Mixin audit (`MixinTest`) and unit tests (`TesterLogicTest`).
 
 ### ModernCommands
 - **Repository:** https://github.com/24Client/ModernCommands
