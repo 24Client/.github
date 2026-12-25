@@ -129,7 +129,7 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 ### SoundRange
 - **Repository:** https://github.com/24Client/SoundRange
 - **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
-- **Version / Head:** `1.0.0` (`69d81fb`)
+- **Version / Head:** `1.0.0` (`05fb2b7`)
 - **Branch:** [`main`](https://github.com/24Client/SoundRange/tree/main)
 - **Prompt Spec:** [PROMPT.md](https://github.com/24Client/SoundRange/blob/main/PROMPT.md)
 - **Custom Features:**
