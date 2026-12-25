@@ -120,7 +120,7 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 ### SoundRange
 - **Repository:** https://github.com/24Client/SoundRange
 - **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
-- **Version / Head:** `1.0.0` (`b105a3e`)
+- **Version / Head:** `1.0.0` (`69d81fb`)
 - **Branch:** [`main`](https://github.com/24Client/SoundRange/tree/main)
 - **Prompt Spec:** [PROMPT.md](https://github.com/24Client/SoundRange/blob/main/PROMPT.md)
 - **Custom Features:**
@@ -128,12 +128,12 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
   - **Air-Absorption LPF, OpenAL EFX Outdoor Reverb & Logarithmic Occlusion (`SoundRangeOpenAL`, `SoundOcclusion`, SoundFix Mixins):** Combines warm log-Hz `AL_FILTER_LOWPASS` air absorption with loudness makeup compensation, a shared open-air `AL_EFFECT_REVERB` auxiliary bus (`55 ms` late pre-delay, dark `0.25` HF decay ratio — `0%` wet up close, scaling smoothly with distance for subconscious Direct-to-Reverberant depth perception), and logarithmic solid-block wall/floor occlusion (`ln(1 + 1.15 * rawOcclusion)`) while preserving full 3D HRTF spatialization.
   - **Binaural Audio (HRTF) Sync (`SoundFixCompat`):** Exposes a `Binaural Audio (HRTF)` OneConfig switch synced directly with SoundFix's OpenAL Soft HRTF engine.
   - **Remote Player Footsteps, Blocks, Combat & Distant Explosions (`RemoteFootstepTracker`, `RemoteActionTracker`, `DistantExplosionTracker`):** Synthesizes material-accurate footsteps, sprint-jump landings, block placements/breaks, PvP hits, projectile launches, and beyond-64b explosions using client-visible entity/block/particle packets with strict server-sound deduplication and anti-noise guards.
-  - **Procedural 3D Projectile Flight Audio & Physics Doppler (`ProjectileSynth`, `ProjectileAcoustics`, `ProjectileAudioManager`):** Synthesizes seamless 44.1 kHz mono PCM OpenAL flight loops for arrows, fireballs, ender pearls, falling primed TNT, and thrown items (eggs, snowballs, splash potions) with frame-rate interpolated HRTF positioning, classical acoustic Doppler shift ($c = 343\text{ m/s}$), configurable hearing range and volume, plus full distance LPF, reverb, and occlusion. Includes Mixin audit (`MixinTest`) and unit tests (`SoundRangeEngineTest`).
+  - **Procedural 3D Projectile Flight Audio & Physics Doppler (`ProjectileSynth`, `ProjectileAcoustics`, `ProjectileAudioManager`):** Synthesizes seamless 44.1 kHz mono PCM OpenAL flight loops for arrows, fireballs (blended with Minecraft's built-in `fire.ogg`), ender pearls (blended with Minecraft's built-in `portal.ogg`), falling primed TNT, and thrown items (eggs, snowballs, splash potions) with frame-rate interpolated HRTF positioning, classical acoustic Doppler shift ($c = 343\text{ m/s}$), balanced base gains (default `40%` volume, `48`b range), broader arrow presence, plus full distance LPF, reverb, and occlusion. Includes Mixin audit (`MixinTest`) and unit tests (`SoundRangeEngineTest`).
 
 ### SoundRangeTester
 - **Repository:** https://github.com/24Client/SoundRangeTester
 - **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
-- **Version / Head:** `1.0.0` (`33bb1b7`)
+- **Version / Head:** `1.0.0` (`29f5584`)
 - **Branch:** [`main`](https://github.com/24Client/SoundRangeTester/tree/main)
 - **Prompt Spec:** [PROMPT.md](https://github.com/24Client/SoundRangeTester/blob/main/PROMPT.md)
 - **Custom Features:**
