@@ -30,7 +30,7 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 | [**SoundRangeTester**](https://github.com/24Client/SoundRangeTester) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/SoundRangeTester/tree/main) | 2026-12-25 | `soundrangetester-1.0.0+1.8.9.jar` | Singleplayer BedWars/PvP audio testing arena with virtual multiplayer-packet NPCs, 11 scenarios (incl. Doppler projectile flybys & sky-drop TNT), chest GUI, hotbar kit, occlusion walls/floors, and `/soundrangetest` / `/next` / `/setdistance` |
 | [**ModernCommands**](https://github.com/24Client/ModernCommands) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/ModernCommands/tree/main) | 2026-12-25 | `moderncommands-1.0.0+1.8.9.jar` | Modern 1.13+ command suggestions box, Brigadier syntax highlighting, usage & error hints, command block support, Hypixel proxy command schemas, mid-command player completion, and F3+F4 Game Mode Switcher |
 | [**PolyCompose**](https://github.com/24Client/PolyCompose) | [Polyfrost/PolyCompose](https://github.com/Polyfrost/PolyCompose) | `3.3.0` | `f0d66a6` | [`feat/emoji-hud-fixes`](https://github.com/24Client/PolyCompose/tree/feat/emoji-hud-fixes) | 2026-12-27 | `polycompose-1.8.9-ornithe-3.3.0.jar` | Text HUD emoji width/bounding-box fix, sequential emoji spacing fix, and tinted alpha-mask emoji shadows & outlines (Minecraft, Poppins/TTF & Compose text) |
-| [**OneConfigFixes**](https://github.com/24Client/OneConfigFixes) | Standalone (from PolyTime template) | `1.0.0` | — | [`main`](https://github.com/24Client/OneConfigFixes/tree/main) | 2026-12-28 | `oneconfigfixes-1.0.0+1.8.9.jar` | Seeds OneConfig `FileBackend` SHA-256 watcher cache to stop spurious cloud-sync config reloads/HUD resets, and clears Windows read-only attributes before deleting profile directories |
+| [**OneConfigFixes**](https://github.com/24Client/OneConfigFixes) | Standalone (from PolyTime template) | `1.1.0` | — | [`main`](https://github.com/24Client/OneConfigFixes/tree/main) | 2026-12-28 | `oneconfigfixes-1.1.0+1.8.9.jar` | Seeds OneConfig `FileBackend` SHA-256 watcher cache to stop spurious cloud-sync config reloads/HUD resets, clears Windows read-only attributes before deleting profile directories, and removes the locked root `Default` profile |
 
 ---
 
@@ -177,10 +177,11 @@ Tracks 24Client's forks and standalone mods for Minecraft 1.8.9 Ornithe, the ups
 ### OneConfigFixes
 - **Repository:** https://github.com/24Client/OneConfigFixes
 - **Upstream:** Standalone mod (build template scaffolded from [Polyfrost/PolyTime](https://github.com/Polyfrost/PolyTime))
-- **Version / Head:** `1.0.0` (`d09f2a1`)
+- **Version / Head:** `1.1.0` (`76b0f1a`)
 - **Branch:** [`main`](https://github.com/24Client/OneConfigFixes/tree/main)
 - **Prompt Spec:** [PROMPT.md](https://github.com/24Client/OneConfigFixes/blob/main/PROMPT.md)
 - **Custom Features:**
   - **Spurious Config Watcher Reload Fix (`Mixin_FileBackend`):** Seeds `FileBackend.knownContent` with SHA-256 hashes of existing regular files inside `addWatcher()` (while holding the monitor before `isExternalChange` can run) and on `load0()`, stopping metadata-only filesystem events (such as OneDrive attribute syncs) from triggering false reloads and firing option callbacks (e.g. EvergreenHUD global style overwrites and HyBedWars sound previews).
   - **Read-Only Profile Deletion Fix (`Mixin_ConfigManagerCompanion`):** Clears the Windows DOS `readonly` attribute recursively (`NOFOLLOW_LINKS`) at the start of `ConfigManager.deleteDirectory()` so deleting OneDrive-synced OneConfig profiles succeeds without `AccessDeniedException`.
+  - **Locked Root "Default" Profile Removal (`Mixin_ConfigManagerCompanion`, `ProfileSelectionLogic`):** Hides the un-renameable, un-deletable root `""` ("Default") profile from `ConfigManager.profiles()`, migrates off `""` on startup (creating an editable `profiles/Default` profile on fresh installs), blocks deleting the last remaining named profile, and switches directly to another named profile (preferring favorites) instead of `""` when deleting the active profile. Includes 6 JUnit 5 tests (`ProfileSelectionLogicTest`).
 <!-- MODS:END -->
