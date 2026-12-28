@@ -16,7 +16,7 @@ Shared engineering, branching, and maintenance rules for all repositories in the
 ## Git, Branches & Repository Hygiene
 - **Official forks & attribution:** Every modified open-source mod must be forked officially from upstream into the `24Client` organization (`upstream` = official upstream repository, `origin` = `24Client` fork). Do not strip upstream attribution, licenses, or unmodified documentation.
 - **Feature branches & clean commits:**
-  - Keep custom work on a dedicated feature branch (e.g. `feat/<name>` or `custom/<name>`), pushing only the custom feature branch to `origin` (for non-GitHub mirrors like Codeberg, also mirror the upstream base branch such as `1.8.9`).
+  - Keep custom work on a dedicated feature branch (e.g. `feat/<name>` or `custom/<name>`), pushing only the custom feature branch to `origin` (for non-GitHub mirrors like Codeberg, also mirror the upstream base branch such as `1.8.9`), and set the fork's GitHub default branch to that custom feature branch (standalone mods stay on `main`).
   - Squash iterative fixups into one clean, descriptive commit per logical feature before finalizing.
 - **Keep `PROMPT.md` accurate:** Each modded repository maintains a root `PROMPT.md` recording the final feature specification (never include personal/machine-specific paths, environment notes, or chat chatter).
 - **Zero local leaks:** Before committing or pushing, ensure no local paths, user directories, credentials, or stray build artifacts (`build/`, `.gradle/`, compiled `.jar` files) are tracked or referenced.
